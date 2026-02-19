@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPal 1달러 결제 테스트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 
+        중요: 실제 결제 테스트를 위해서는 client-id=sb 부분을 본인의 페이팔 개발자 Client ID로 변경해야 할 수도 있습니다.
+        현재는 샌드박스(테스트) 모드인 'sb'로 설정되어 있습니다.
+    -->
+    <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD&intent=capture"></script>
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full mx-4 border border-gray-100">
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800">결제 테스트</h1>
+            <p class="text-gray-500 mt-2">페이팔 연동 기능 확인용</p>
+        </div>
+
+        <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-600 font-medium">테스트 상품</span>
+                <span class="text-gray-800 font-bold">Test Item A</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-gray-200 mt-2">
+                <span class="text-gray-600 font-medium">결제 금액</span>
+                <span class="text-blue-600 font-bold text-xl">$1.00 USD</span>
+            </div>
+        </div>
+
+        <!-- 페이팔 버튼이 렌더링될 영역 -->
+        <div id="paypal-button-container" class="w-full"></div>
+
+        <div id="result-message" class="hidden mt-4 p-4 rounded-lg text-sm text-center font-medium transition-all">
+        </div>
+    </div>
+
+    <script>
+        // 페이팔 버튼 렌더링
+        paypal.Buttons({
+            // 주문 생성
+            createOrder: function (data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        description: '테스트용 1달러 상품',
+                        amount: {
+                            value: '1.00' // 결제 금액 $1.00
+                        }
+                    }]
+                });
+            },
+
+            // 결제 승인 시 실행
+            onApprove: function (data, actions) {
+                return actions.order.capture().then(function (details) {
+                    const resultDiv = document.getElementById('result-message');
+                    console.log('결제 성공:', details);
+
+                    // 성공 메시지 표시
+                    resultDiv.className = 'mt-4 p-4 rounded-lg text-sm text-center font-medium bg-green-100 text-green-700';
+                    resultDiv.innerHTML = `
+                        ✅ 결제가 완료되었습니다!<br>
+                        구매자: ${details.payer.name.given_name}<br>
+                        ID: ${details.id}
+                    `;
+                    resultDiv.classList.remove('hidden');
+
+                    alert('결제가 성공적으로 완료되었습니다! (' + details.payer.name.given_name + ')');
+                });
+            },
+
+            // 에러 발생 시
+            onError: function (err) {
+                console.error('결제 에러:', err);
+                const resultDiv = document.getElementById('result-message');
+                resultDiv.className = 'mt-4 p-4 rounded-lg text-sm text-center font-medium bg-red-100 text-red-700';
+                resultDiv.textContent = '결제 중 오류가 발생했습니다.';
+                resultDiv.classList.remove('hidden');
+            }
+        }).render('#paypal-button-container');
+    </script>
+</body>
+
+</html>
