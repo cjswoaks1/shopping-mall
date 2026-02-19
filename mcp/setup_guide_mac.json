@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Stitch",
+        "description": "UI/UX Design generation and editing using Google Stitch.",
+        "setup_command": "git clone https://github.com/google/stitch.git && cd stitch && npm install && npm run build",
+        "mac_config": {
+            "command": "node",
+            "args": [
+                "/Users/USERNAME/stitch/build/index.js"
+            ],
+            "env": {
+                "STITCH_API_KEY": "YOUR_API_KEY_HERE"
+            }
+        }
+    },
+    {
+        "name": "NotebookLM",
+        "description": "AI-powered research and note-taking assistant.",
+        "setup_command": "pip install notebooklm-mcp",
+        "mac_config": {
+            "command": "python3",
+            "args": [
+                "-m",
+                "notebooklm_mcp.server"
+            ]
+        }
+    },
+    {
+        "name": "PayPal",
+        "description": "Payment integration and testing.",
+        "setup_command": "npm install @paypal/mcp",
+        "mac_config": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@paypal/mcp",
+                "--tools=all",
+                "--paypal-environment=sandbox"
+            ]
+        }
+    }
+]

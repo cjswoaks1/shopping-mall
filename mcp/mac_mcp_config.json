@@ -1,0 +1,43 @@
+{
+    "mcpServers": {
+        "stitch": {
+            "command": "node",
+            "args": [
+                "/Users/YOUR_MAC_USERNAME/Desktop/stitch/build/index.js"
+            ],
+            "env": {
+                "STITCH_API_KEY": "AQ.Ab8RN6KuaqIdkgaYU_69NpWL-5-h9ktgFijm6gGw3CAWK9K88A"
+            }
+        },
+        "notebooklm": {
+            "command": "python3",
+            "args": [
+                "-m",
+                "notebooklm_mcp.server"
+            ]
+        },
+        "StitchMCP": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote",
+                "https://stitch.googleapis.com/mcp",
+                "--header",
+                "X-Goog-Api-Key: AQ.Ab8RN6IxyrfDWX4DdO8y1CyL0ulLFzcE62BvvglYpCw8-5ZRRg"
+            ],
+            "env": {}
+        },
+        "paypal-mcp-server": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote",
+                "npm:paypal-mcp-server",
+                "--tools=all",
+                "--access-token=YOUR_NEW_ACCESS_TOKEN_HERE",
+                "--paypal-environment=sandbox"
+            ],
+            "env": {}
+        }
+    }
+}
